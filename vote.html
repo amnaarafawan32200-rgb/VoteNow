@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Vote — VoteNow</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand"><span>Vote</span>Now</h1>
+      <div>
+        <a href="index.html" class="small">Home</a>
+        <button class="btn-ghost" id="v-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:1.2rem 0;">
+    <div class="form-card" style="margin-bottom:1rem;">
+      <h3>Vote — Available Polls</h3>
+      <p class="small">Select a candidate and cast your vote. Each voter can vote once per poll.</p>
+    </div>
+
+    <div data-vote-area></div>
+  </main>
+
+  <script>
+    document.getElementById('v-logout')?.addEventListener('click', ()=>{
+      sessionStorage.removeItem('voter');
+      window.location.href = 'voter-login.html';
+    });
+    // ensure voter logged in
+    (()=>{
+      const voter = JSON.parse(sessionStorage.getItem('voter') || 'null');
+      if(!voter) window.location.href = 'voter-login.html';
+    })();
+  </script>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Dashboard — VoteNow</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand"><span>Vote</span>Now</h1>
+      <div>
+        <a href="index.html" class="small">Home</a>
+        <button class="btn-ghost" onclick="logoutAdmin()" style="margin-left:.6rem;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:1.2rem 0;">
+    <div class="admin-grid">
+      <section>
+        <div class="form-card">
+          <h3>Create Poll</h3>
+          <form id="create-poll-form">
+            <div class="form-row">
+              <label>Poll Title</label>
+              <input name="title" type="text" required />
+            </div>
+            <div class="form-row">
+              <label>Candidates (one per line)</label>
+              <textarea name="candidates" rows="4" placeholder="Alice\nBob\nCarol" required></textarea>
+            </div>
+            <div style="display:flex; gap:.6rem;">
+              <button class="btn-primary" type="submit">Create Poll</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="margin-top:1rem" id="admin-polls"></div>
+      </section>
+
+      <aside>
+        <div id="admin-stats"></div>
+
+        <div style="margin-top:1rem;" class="form-card">
+          <h4>Search Polls / Candidates</h4>
+          <input id="search-input" placeholder="Search title or candidate" />
+          <div id="search-results" style="margin-top:.6rem;"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    function logoutAdmin(){ sessionStorage.removeItem('admin'); window.location.href = 'admin-login.html'; }
+  </script>
+  <script src="scripts.js"></script>
+</body>
+</html>
